@@ -41,7 +41,11 @@ App.photos = {
       const alt = (await this._search(p.name)) || (await this._search(this._cleanName(p.name)));
       if (alt) data = await this._mediaList(alt);
     }
-    if (!data || !data.items) return [];   // not cached — retries next session
+    if (!data || !data.items) {
+      this.cache[placeId] = [];   // cache the miss — no refetch/404 spam on every render
+      this._save();
+      return [];
+    }
 
     const urls = (data.items || [])
       .filter(it => it && it.type === 'image')

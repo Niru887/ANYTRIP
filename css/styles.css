@@ -281,6 +281,10 @@ td { padding: 10px; border-bottom: 1px solid rgba(45, 53, 41, .05); }
   backdrop-filter: blur(6px); transition: .15s; opacity: 0;
 }
 .place-card:hover .gal-nav { opacity: 1; }
+/* touch devices never hover — keep the arrows visible */
+@media (hover: none) {
+  .place-hero .gal-nav { opacity: .85; }
+}
 .place-hero .gal-nav:hover { background: rgba(156, 122, 84, .85); }
 .gal-prev { left: 10px; } .gal-next { right: 10px; }
 .gal-dots { position: absolute; bottom: 10px; display: flex; gap: 5px; width: 100%; justify-content: center; }
@@ -306,6 +310,14 @@ td { padding: 10px; border-bottom: 1px solid rgba(45, 53, 41, .05); }
   position: absolute; bottom: 10px; left: 10px; background: rgba(5, 8, 15, .55); color: rgba(255, 255, 255, .92);
   padding: 2px 9px; border-radius: 999px; font-size: 10px; backdrop-filter: blur(4px); z-index: 2;
 }
+/* photo loading shimmer — communicates the fetch instead of looking broken */
+.place-hero.ph-loading::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .28) 50%, transparent 70%);
+  background-size: 300px 100%;
+  animation: shimmer 1.3s infinite linear;
+}
+@keyframes shimmer { 0% { background-position: -150px 0; } 100% { background-position: 350px 0; } }
 .place-body { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; gap: 9px; }
 .place-name { font-size: 16.5px; font-weight: 800; color: var(--text); }
 .stars { color: var(--brown); font-size: 13px; white-space: nowrap; }

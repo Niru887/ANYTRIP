@@ -261,7 +261,7 @@ App.ui.renderExplorer = (view) => {
     const inPlan = trip && trip.items.some(i => i.placeId === p.id && i.status !== 'dropped');
     const card = h(`
       <div class="place-card anim">
-        <div class="place-hero" id="gal-${p.id}" style="background:linear-gradient(135deg,${p.grad[0]},${p.grad[1]})">
+        <div class="place-hero ${p.wiki ? 'ph-loading' : ''}" id="gal-${p.id}" style="background:linear-gradient(135deg,${p.grad[0]},${p.grad[1]})">
           <span class="hero-emoji">${p.emoji}</span>
           <span class="cat-float">${p.category}</span>
           <span class="rating-float">★ ${p.rating}</span>
@@ -303,11 +303,13 @@ App.ui.renderExplorer = (view) => {
 App.ui._galUrls = App.ui._galUrls || {};
 App.ui._galIdx = App.ui._galIdx || {};
 function mountHeroPhotos(placeId, urls) {
+  const hero = document.getElementById('gal-' + placeId);
+  if (hero) hero.classList.remove('ph-loading');   // fetch resolved (photo OR final fallback)
   if (!urls || !urls.length) return;    // offline / unknown page → gradient stays
   App.ui._galUrls[placeId] = urls;
   App.ui._galIdx[placeId] = 0;
-  const hero = document.getElementById('gal-' + placeId);
   if (!hero) return;
+  if (hero.querySelector('.hero-img')) return;   // already mounted — stale async double-mount guard
   const img = document.createElement('img');
   img.className = 'hero-img';
   img.loading = 'lazy';
