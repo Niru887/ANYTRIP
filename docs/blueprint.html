@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adaptive Itinerary — System Blueprint v1.0</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'dark',
+    themeVariables: {
+      primaryColor: '#1f3a5f',
+      primaryTextColor: '#e6edf3',
+      primaryBorderColor: '#4c8dff',
+      secondaryColor: '#23313f',
+      tertiaryColor: '#161b22',
+      lineColor: '#4c8dff',
+      textColor: '#e6edf3',
+      fontFamily: 'Segoe UI, system-ui, sans-serif',
+      fontSize: '14px',
+      clusterBkg: '#111820',
+      clusterBorder: '#2d3b47'
+    },
+    flowchart: { curve: 'basis', padding: 14 },
+    sequence: { mirrorActors: false }
+  });
+</script>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --border: #2d3b47;
+    --text: #e6edf3; --muted: #8b949e; --accent: #4c8dff; --accent2: #3fb950;
+    --gold: #d29922; --pink: #f778ba;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.6; padding-bottom: 80px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0d1117 0%, #12233d 55%, #1a3a5f 100%);
+    border-bottom: 1px solid var(--border); padding: 48px 24px 40px; text-align: center;
+  }
+  .hero h1 { font-size: 34px; letter-spacing: .5px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p.tagline { color: var(--muted); margin-top: 8px; font-size: 16px; }
+  .badges { margin-top: 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .badge {
+    background: rgba(76,141,255,.12); border: 1px solid rgba(76,141,255,.4);
+    color: var(--accent); padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  }
+  .badge.g { background: rgba(63,185,80,.12); border-color: rgba(63,185,80,.4); color: var(--accent2); }
+  .badge.y { background: rgba(210,153,34,.12); border-color: rgba(210,153,34,.4); color: var(--gold); }
+  .container { max-width: 1150px; margin: 0 auto; padding: 0 20px; }
+  nav.toc {
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+    margin: 24px auto 8px; max-width: 1000px;
+  }
+  nav.toc a {
+    color: var(--muted); text-decoration: none; font-size: 13px;
+    border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; transition: .15s;
+  }
+  nav.toc a:hover { color: var(--accent); border-color: var(--accent); }
+  section.card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 28px; margin: 28px 0;
+  }
+  .dnum {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 10px; font-weight: 700; font-size: 16px;
+    background: linear-gradient(135deg, #1f6feb, #4c8dff); color: #fff; margin-right: 14px;
+  }
+  h2.sec {
+    display: flex; align-items: center; font-size: 22px; margin-bottom: 6px;
+  }
+  .sec small { color: var(--muted); font-weight: 400; margin-left: 10px; font-size: 13px; }
+  .desc { color: var(--muted); font-size: 14.5px; margin-bottom: 18px; }
+  .diagram {
+    background: #0a0e14; border: 1px solid var(--border); border-radius: 12px;
+    padding: 22px; overflow-x: auto; text-align: center;
+  }
+  .mermaid { display: flex; justify-content: center; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+  th {
+    text-align: left; padding: 10px 12px; background: #1c242e;
+    border-bottom: 2px solid var(--accent); color: var(--text); font-size: 13px;
+  }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--border); color: #c9d1d9; }
+  tr:hover td { background: rgba(76,141,255,.05); }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .pill.b { background: rgba(76,141,255,.15); color: var(--accent); }
+  .pill.g { background: rgba(63,185,80,.15); color: var(--accent2); }
+  .pill.y { background: rgba(210,153,34,.15); color: var(--gold); }
+  .pill.p { background: rgba(247,120,186,.15); color: var(--pink); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .note {
+    background: rgba(210,153,34,.08); border-left: 3px solid var(--gold);
+    padding: 12px 16px; border-radius: 6px; font-size: 13.5px; color: #d8b56a; margin-top: 16px;
+  }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
+  code {
+    background: #0a0e14; border: 1px solid var(--border); padding: 2px 7px;
+    border-radius: 6px; font-size: 13px; color: var(--accent); font-family: Consolas, monospace;
+  }
+  @media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Adaptive <span>Itinerary</span> — System Blueprint</h1>
+  <p class="tagline">One trip. One plan. Any disruption. — v1.0 · 17 features · rule-based · offline</p>
+  <div class="badges">
+    <span class="badge">17 Features in v1</span>
+    <span class="badge g">No Live APIs</span>
+    <span class="badge g">Runs Offline</span>
+    <span class="badge y">Curated Demo City</span>
+    <span class="badge y">Simulated Group Members</span>
+    <span class="badge">Explainable Engine</span>
+  </div>
+</div>
+
+<div class="container">
+<nav class="toc">
+  <a href="#arch">Architecture</a>
+  <a href="#journey">User Journey</a>
+  <a href="#data">Data Model</a>
+  <a href="#engine">Re-plan Engine</a>
+  <a href="#seq">Disruption Sequence</a>
+  <a href="#states">Item Lifecycle</a>
+  <a href="#screens">Screen Map</a>
+  <a href="#rules">Engine Rules</a>
+  <a href="#trace">Traceability</a>
+  <a href="#phases">Build Phases</a>
+</nav>
+
+<section class="card" id="arch">
+  <h2 class="sec"><span class="dnum">D1</span> System Architecture <small>3 layers · 10 screens · 10 engines</small></h2>
+  <p class="desc">Screens never touch data directly — every action flows through an engine, every engine writes through one trip store. The member switcher simulates multi-user in a single browser, and the notification bus turns group chat into the trip's nervous system.</p>
+  <div class="diagram">
+<div class="mermaid">
+flowchart TB
+    subgraph P["PRESENTATION LAYER — Screens"]
+        direction LR
+        S1["Home / Trips"]
+        S2["Trip Setup — F1"]
+        S3["Place Explorer — F11 F12 F13"]
+        S4["Voting Room — F16"]
+        S5["Itinerary Builder — F2"]
+        S6["Day Timeline"]
+        S7["Disruption Panel — F3"]
+        S8["Re-plan Review — F5 F7"]
+        S9["Group Chat — F15"]
+        S10["Expense Splitter — F17"]
+        MS["Member Switcher — simulated users"]
+    end
+    subgraph L["LOGIC LAYER — Engines & Services"]
+        direction LR
+        E1["Place Service"]
+        E2["Route Engine — F14"]
+        E3["Transport Advisor — F10"]
+        E4["Itinerary Engine — F2"]
+        E5["Conflict Detector — F4"]
+        E6["Re-plan Engine — F5"]
+        E7["Voting Service — F16"]
+        E8["Chat Service — F15"]
+        E9["Expense Service — F17"]
+        E10["Notification Bus"]
+    end
+    subgraph D["DATA LAYER — local, no backend"]
+        direction LR
+        D1[("City Database — places, photos, reviews, safety, nearby")]
+        D2[("Trip Store — itinerary, votes, messages, expenses")]
+        D3[("Session State — active member, active trip")]
+    end
+    P --> L
+    L --> D
+    MS -.-> E10
+    E10 -.-> E8
+</div>
+  </div>
+</section>
+
+<section class="card" id="journey">
+  <h2 class="sec"><span class="dnum">D2</span> User Journey <small>propose → vote → plan → disrupt → re-plan → settle</small></h2>
+  <p class="desc">The full lifecycle: the group votes places into the itinerary, the engine schedules with time/distance/vehicle per leg, and when reality breaks the plan, the loop re-enters at the disruption point — never from scratch.</p>
+  <div class="diagram">
+<div class="mermaid">
+flowchart TD
+    A["Create Trip<br/>city, dates, budget, members"] --> B["Explore Places<br/>photos, reviews, safety, nearby shops"]
+    B --> C["Propose places to the group"]
+    C --> D{"Group votes in chat"}
+    D --> E["Winners land in itinerary"]
+    E --> F["Auto-schedule<br/>time, distance, vehicle per leg"]
+    F --> G["Day of trip"]
+    G --> H{"Disruption?"}
+    H -->|No| Z["Enjoy and log expenses"]
+    H -->|Yes| I["Report disruption<br/>delay / closure / weather"]
+    I --> J["Conflict Detector<br/>full cascade view"]
+    J --> K["Re-plan Engine<br/>re-flows the remaining day"]
+    K --> L["Batched review<br/>accept / reject / tweak"]
+    L --> M["Plan updated + posted to group chat"]
+    M --> G
+    Z --> N["Expense splitter<br/>who owes whom"]
+    N --> O["Trip complete and settled"]
+</div>
+  </div>
+</section>
+
+<section class="card" id="data">
+  <h2 class="sec"><span class="dnum">D3</span> Data Model <small>9 entities · 13 relationships</small></h2>
+  <p class="desc">One trip store holds everything. Places live in the static city database (curated JSON, one file per city); everything else is trip-scoped state in localStorage. Vote choices and expenses always trace back to a member and a place.</p>
+  <div class="diagram">
+<div class="mermaid">
+erDiagram
+    TRIP ||--o{ TRIP_MEMBER : has
+    MEMBER ||--o{ TRIP_MEMBER : joins
+    TRIP ||--o{ ITINERARY_ITEM : contains
+    PLACE ||--o{ ITINERARY_ITEM : "referenced by"
+    TRIP ||--o{ DISRUPTION : records
+    TRIP ||--o{ MESSAGE : hosts
+    MEMBER ||--o{ MESSAGE : authors
+    TRIP ||--o{ VOTE : opens
+    PLACE ||--o{ VOTE : proposed
+    VOTE ||--o{ VOTE_CHOICE : collects
+    MEMBER ||--o{ VOTE_CHOICE : casts
+    TRIP ||--o{ EXPENSE : tracks
+    MEMBER ||--o{ EXPENSE : pays
+
+    TRIP {
+        string id PK
+        string city
+        date startDate
+        date endDate
+        number budget
+        string currency
+    }
+    MEMBER {
+        string id PK
+        string name
+        string avatarColor
+    }
+    PLACE {
+        string id PK
+        string name
+        string category
+        number lat
+        number lng
+        number durationMin
+        number cost
+        boolean refundable
+        number rating
+        json photos
+        json reviews
+        json safety
+        json needs
+        json nearby
+    }
+    ITINERARY_ITEM {
+        string id PK
+        string tripId FK
+        string placeId FK
+        date day
+        time startTime
+        string status
+        string priority
+    }
+    DISRUPTION {
+        string id PK
+        string tripId FK
+        string type
+        json payload
+        datetime reportedAt
+    }
+    MESSAGE {
+        string id PK
+        string tripId FK
+        string memberId FK
+        string text
+        string type
+        datetime sentAt
+    }
+    VOTE {
+        string id PK
+        string tripId FK
+        string placeId FK
+        datetime deadline
+        string status
+    }
+    VOTE_CHOICE {
+        string voteId FK
+        string memberId FK
+        string choice
+    }
+    EXPENSE {
+        string id PK
+        string tripId FK
+        string paidById FK
+        number amount
+        string splitType
+        json splits
+        string category
+    }
+</div>
+  </div>
+</section>
+
+<section class="card" id="engine">
+  <h2 class="sec"><span class="dnum">D4</span> Re-plan Engine <span class="pill p">THE CORE</span> <small>rule-based · explainable · no dead ends</small></h2>
+  <p class="desc">The heart of the product. A disruption is classified, conflicts cascade through every remaining item, and the engine re-flows the day by rules R1–R8. The output is never a silent change — it's a diff report the group reviews, tweaks, or rejects.</p>
+  <div class="diagram">
+<div class="mermaid">
+flowchart TD
+    A["Disruption reported"] --> B{"Classify type"}
+    B -->|Delay| C["Shift affected window by delta"]
+    B -->|Closure or cancellation| D["Mark target item replaceable"]
+    B -->|Weather window| E["Block the time window"]
+    C --> F["Conflict detection pass"]
+    D --> F
+    E --> F
+    F --> G{"Feasible for each remaining item"}
+    G -->|Yes| H["MARK KEPT"]
+    G -->|No| J["Try shifting later"]
+    J --> K{"Fits before venue close and day end?"}
+    K -->|Yes| L["MARK MOVED + reason"]
+    K -->|No| M{"Priority level?"}
+    M -->|must-see| N["Try swap with nearby item"]
+    N --> K
+    M -->|optional| O["MARK DROPPED + reason"]
+    H --> P["Budget re-check"]
+    L --> P
+    O --> P
+    P --> Q["Re-run Transport Advisor on changed legs"]
+    Q --> R["Diff report<br/>kept / moved / dropped + reasons"]
+    R --> S["Batched review UI — F7"]
+    S --> T{"User decision"}
+    T -->|Accept all| U["Apply + post to chat"]
+    T -->|Reject item| V["Recompute without that change"]
+    T -->|Tweak| W["Manual adjust then validate"]
+    V --> R
+    W --> R
+    U --> X["Flag dropped paid items in Expense Splitter"]
+</div>
+  </div>
+</section>
+
+<section class="card" id="seq">
+  <h2 class="sec"><span class="dnum">D5</span> Disruption Sequence <small>2 seconds from panic to plan</small></h2>
+  <p class="desc">How the modules talk when reality breaks: one member reports the delay, the engines run silently, and the whole group gets the new plan in chat — with the cost impact already flagged in the expense splitter.</p>
+  <div class="diagram">
+<div class="mermaid">
+sequenceDiagram
+    actor M as Member (switcher)
+    participant DP as Disruption Panel
+    participant CD as Conflict Detector
+    participant RP as Re-plan Engine
+    participant TA as Transport Advisor
+    participant RV as Review UI
+    participant CH as Group Chat
+    participant EX as Expense Service
+
+    M->>DP: Reports "flight delayed 2h"
+    DP->>CD: analyze(trip, disruption)
+    CD->>CD: cascade check per item
+    CD->>RP: re-flow(remaining day)
+    RP->>TA: advise(changed legs)
+    TA-->>RP: mode + time + cost per leg
+    RP-->>RV: diff report (kept / moved / dropped)
+    RV->>M: batched review
+    M->>RV: accept / reject / tweak
+    RV->>CH: system message "Itinerary updated — 2 moved, 1 dropped"
+    RV->>EX: flag refund loss on dropped paid item
+    CH-->>M: group notified
+</div>
+  </div>
+</section>
+
+<section class="card" id="states">
+  <h2 class="sec"><span class="dnum">D6</span> Itinerary Item Lifecycle <small>completed = immutable</small></h2>
+  <p class="desc">Every place travels through a defined state machine — proposed in chat, voted in, planned, then possibly disrupted, moved, or dropped. Nothing that already happened is ever rewritten.</p>
+  <div class="diagram">
+<div class="mermaid">
+stateDiagram-v2
+    direction LR
+    [*] --> PROPOSED: suggested in chat
+    PROPOSED --> VOTING: member opens vote
+    VOTING --> WON: wins the vote
+    VOTING --> LOST: loses the vote
+    WON --> PLANNED: added to itinerary
+    LOST --> [*]
+    PLANNED --> IN_PROGRESS: start time reached
+    IN_PROGRESS --> COMPLETED: finished — immutable
+    PLANNED --> AT_RISK: conflict detected
+    AT_RISK --> MOVED: re-planned to new slot
+    AT_RISK --> DROPPED: removed from plan
+    DROPPED --> PLANNED: re-added manually
+    MOVED --> PLANNED: new slot confirmed
+    COMPLETED --> [*]
+</div>
+  </div>
+  <p class="desc" style="margin-top:14px">Trip-level states: <code>SETUP → VOTING → PLANNED → DAY_ACTIVE → DISRUPTED → RE_PLANNED → COMPLETED → SETTLED</code></p>
+</section>
+
+<section class="card" id="screens">
+  <h2 class="sec"><span class="dnum">D7</span> Screen Map <small>11 screens + 2 global overlays</small></h2>
+  <p class="desc">Navigation is linear along the trip lifecycle, with the member switcher and notifications available everywhere.</p>
+  <div class="diagram">
+<div class="mermaid">
+flowchart LR
+    A["Home"] --> B["Trip Setup"]
+    B --> C["Place Explorer"]
+    C --> D["Voting Room"]
+    D --> E["Itinerary Builder"]
+    E --> F["Day Timeline"]
+    F --> G["Disruption Panel"]
+    G --> H["Re-plan Review"]
+    H --> F
+    F --> I["Group Chat"]
+    F --> J["Expense Splitter"]
+    J --> K["Trip Summary"]
+    subgraph overlay["Always available"]
+        M["Member Switcher"]
+        N["Notifications"]
+    end
+</div>
+  </div>
+</section>
+
+<section class="card" id="rules">
+  <h2 class="sec"><span class="dnum">⚙</span> Engine Rules & Transport Logic <small>fully explainable, zero black boxes</small></h2>
+  <div class="grid2">
+    <div>
+      <table>
+        <tr><th>#</th><th>Rule</th><th>Meaning</th></tr>
+        <tr><td>R1</td><td><b>Immutability</b></td><td>Completed / already-started items are never touched</td></tr>
+        <tr><td>R2</td><td><b>Feasibility</b></td><td>Venue open · travel fits · duration fits · budget ok</td></tr>
+        <tr><td>R3</td><td><b>Least movement</b></td><td>Shift times &gt; reorder &gt; drop</td></tr>
+        <tr><td>R4</td><td><b>Priority respect</b></td><td>Must-see drops last, optional drops first</td></tr>
+        <tr><td>R5</td><td><b>Proximity</b></td><td>Reorder geographically to cut travel</td></tr>
+        <tr><td>R6</td><td><b>Budget guard</b></td><td>Over budget → drop lowest-value paid item, flag refund loss</td></tr>
+        <tr><td>R7</td><td><b>Explainability</b></td><td>Every decision carries a reason string</td></tr>
+        <tr><td>R8</td><td><b>No dead ends</b></td><td>Every branch ends in accept / reject / tweak</td></tr>
+      </table>
+    </div>
+    <div>
+      <table>
+        <tr><th>Distance</th><th>Recommended mode</th><th>Speed</th></tr>
+        <tr><td>&lt; 1.5 km</td><td>Walk</td><td>4.5 km/h</td></tr>
+        <tr><td>1.5 – 4 km</td><td>Auto-rickshaw / bike</td><td>18 km/h</td></tr>
+        <tr><td>4 – 10 km</td><td>Cab (metro if line connects)</td><td>22 km/h</td></tr>
+        <tr><td>&gt; 10 km</td><td>Metro / train + cab fallback</td><td>28 km/h + 8 min wait</td></tr>
+      </table>
+      <p class="desc">Route distance = haversine × 1.35 road factor. Weather override: rain → covered modes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="trace">
+  <h2 class="sec"><span class="dnum">▦</span> Feature → Module Traceability <small>all 17 features mapped</small></h2>
+  <div class="grid2">
+    <div>
+      <table>
+        <tr><th>Feature</th><th>Module</th><th>Depends on</th></tr>
+        <tr><td><span class="pill b">F1</span> Trip Intake</td><td><code>ui/screens.js</code></td><td>store</td></tr>
+        <tr><td><span class="pill b">F2</span> Itinerary Builder</td><td><code>engines/itinerary.js</code></td><td>route, places</td></tr>
+        <tr><td><span class="pill b">F3</span> Disruption Trigger</td><td><code>ui/screens.js</code></td><td>conflict</td></tr>
+        <tr><td><span class="pill b">F4</span> Conflict Detector</td><td><code>engines/conflict.js</code></td><td>route, places</td></tr>
+        <tr><td><span class="pill p">F5</span> Re-plan Engine</td><td><code>engines/replan.js</code></td><td>conflict, transport</td></tr>
+        <tr><td><span class="pill b">F7</span> Decision Points</td><td><code>ui/screens.js</code></td><td>replan</td></tr>
+        <tr><td><span class="pill b">F10</span> Transport Advisor</td><td><code>engines/transport.js</code></td><td>route</td></tr>
+        <tr><td><span class="pill b">F14</span> Route Engine</td><td><code>engines/route.js</code></td><td>coordinates</td></tr>
+      </table>
+    </div>
+    <div>
+      <table>
+        <tr><th>Feature</th><th>Module</th><th>Depends on</th></tr>
+        <tr><td><span class="pill b">F11</span> Place Cards</td><td><code>ui/screens.js + services/places.js</code></td><td>city DB</td></tr>
+        <tr><td><span class="pill b">F12</span> Nearby Essentials</td><td><code>services/places.js</code></td><td>route</td></tr>
+        <tr><td><span class="pill b">F13</span> Safety & Needs</td><td><code>services/places.js</code></td><td>city DB</td></tr>
+        <tr><td><span class="pill g">F15</span> Group Chat</td><td><code>services/chat.js + ui/screens.js</code></td><td>store, bus</td></tr>
+        <tr><td><span class="pill g">F16</span> In-chat Voting</td><td><code>services/voting.js</code></td><td>chat, places</td></tr>
+        <tr><td><span class="pill g">F17</span> Expense Splitter</td><td><code>services/expenses.js</code></td><td>store, itinerary</td></tr>
+        <tr><td><span class="pill y">MAP</span> City Map Screen</td><td><code>ui/map.js</code></td><td>route, transport</td></tr>
+        <tr><td><span class="pill y">SIM</span> Member Switcher</td><td><code>ui/app.js</code></td><td>store</td></tr>
+        <tr><td><span class="pill y">SYS</span> Notification Bus</td><td><code>core/store.js</code></td><td>chat</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="phases">
+  <h2 class="sec"><span class="dnum">🚀</span> Build Phases <small>10 phases · P7 is the climax</small></h2>
+  <table>
+    <tr><th>Phase</th><th>Deliverable</th><th>Features exercised</th></tr>
+    <tr><td><span class="pill b">P1</span></td><td>City database + place schema</td><td>F11–F13 data</td></tr>
+    <tr><td><span class="pill b">P2</span></td><td>Place Explorer UI</td><td>F11, F12, F13</td></tr>
+    <tr><td><span class="pill b">P3</span></td><td>Trip setup + member switcher</td><td>F1 + sim layer</td></tr>
+    <tr><td><span class="pill g">P4</span></td><td>Chat + voting</td><td>F15, F16</td></tr>
+    <tr><td><span class="pill b">P5</span></td><td>Route engine + transport advisor</td><td>F14, F10</td></tr>
+    <tr><td><span class="pill b">P6</span></td><td>Itinerary builder + day timeline</td><td>F2</td></tr>
+    <tr><td><span class="pill p">P7</span></td><td>Disruption → conflict → re-plan → review</td><td>F3, F4, F5, F7 ⭐</td></tr>
+    <tr><td><span class="pill g">P8</span></td><td>Expense splitter</td><td>F17</td></tr>
+    <tr><td><span class="pill y">P9</span></td><td>Integration, polish, system messages</td><td>all</td></tr>
+    <tr><td><span class="pill y">P10</span></td><td>Demo script + full test pass</td><td>all</td></tr>
+  </table>
+  <div class="note">Blueprint source: <code>docs/03-blueprint.md</code> · Problem: <code>docs/01-problem-statement.md</code> · Features: <code>docs/02-features.md</code> — diagrams need internet once (Mermaid CDN) to render.</div>
+</section>
+
+<footer>Adaptive Itinerary · Blueprint v1.0 · generated 09 Dec 2026 · D:\Project 1</footer>
+</div>
+</body>
+</html>

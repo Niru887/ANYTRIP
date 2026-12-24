@@ -1,0 +1,422 @@
+{
+  "info": {
+    "name": "Adaptive Itinerary API",
+    "description": "Complete test suite for all Adaptive Itinerary Express + SQLite backend endpoints. Start the server (`cd server && npm start`), then click Run on this collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
+    { "key": "tripId", "value": "", "type": "string" },
+    { "key": "member1Id", "value": "", "type": "string" },
+    { "key": "member2Id", "value": "", "type": "string" },
+    { "key": "item1Id", "value": "", "type": "string" },
+    { "key": "item2Id", "value": "", "type": "string" },
+    { "key": "item3Id", "value": "", "type": "string" },
+    { "key": "vote1Id", "value": "", "type": "string" },
+    { "key": "vote2Id", "value": "", "type": "string" },
+    { "key": "disruptionJson", "value": "{}", "type": "string" },
+    { "key": "tripStateJson", "value": "{}", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "1. Health & City",
+      "item": [
+        {
+          "name": "GET /api/health",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "const j = pm.response.json();",
+            "pm.test('Health ok', () => pm.expect(j.ok).to.eql(true));",
+            "pm.test('Has DB path', () => pm.expect(j.file).to.be.a('string'));"
+          ]}}],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
+        },
+        {
+          "name": "GET /api/city",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "const j = pm.response.json();",
+            "pm.test('Has 2 regions', () => pm.expect(j.regions.length).to.eql(2));",
+            "pm.test('Has 60 places', () => pm.expect(j.places.length).to.eql(60));"
+          ]}}],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/city" }
+        },
+        {
+          "name": "GET /api/places/:placeId (amber-fort)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "pm.test('Matches amber-fort', () => pm.expect(pm.response.json().id).to.eql('amber-fort'));"
+          ]}}],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/places/amber-fort" }
+        },
+        {
+          "name": "GET /api/places/:placeId (404 unknown)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 404', () => pm.response.to.have.status(404));"
+          ]}}],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/places/does-not-exist" }
+        }
+      ]
+    },
+    {
+      "name": "2. Trips CRUD",
+      "item": [
+        {
+          "name": "POST /api/trips (create Jaipur + custom crew)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 201', () => pm.response.to.have.status(201));",
+            "const t = pm.response.json().trip;",
+            "pm.test('Trip created with 2 members', () => pm.expect(t.members.length).to.eql(2));",
+            "pm.collectionVariables.set('tripId', t.id);",
+            "pm.collectionVariables.set('member1Id', t.members[0].id);",
+            "pm.collectionVariables.set('member2Id', t.members[1].id);"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Jaipur Test\",\n  \"city\": \"jaipur\",\n  \"startDate\": \"2026-12-25\",\n  \"days\": 1,\n  \"budget\": 5000,\n  \"members\": [\n    { \"name\": \"Priya\", \"color\": \"#f778ba\", \"role\": \"organizer\" },\n    { \"name\": \"Arjun\", \"color\": \"#4c8dff\" }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/trips"
+          }
+        },
+        {
+          "name": "GET /api/trips",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "const list = pm.response.json().trips;",
+            "pm.test('Contains created trip', () => pm.expect(list.some(t => t.id === pm.collectionVariables.get('tripId'))).to.eql(true));"
+          ]}}],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/trips" }
+        },
+        {
+          "name": "GET /api/trips/:id",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "const t = pm.response.json().trip;",
+            "pm.test('Has id', () => pm.expect(t.id).to.eql(pm.collectionVariables.get('tripId')));",
+            "pm.collectionVariables.set('tripStateJson', JSON.stringify({ state: t }));"
+          ]}}],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/trips/{{tripId}}" }
+        },
+        {
+          "name": "PUT /api/trips/:id/state (sync valid state)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "pm.test('Synced ok', () => pm.expect(pm.response.json().ok).to.eql(true));"
+          ]}}],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{{tripStateJson}}" },
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/state"
+          }
+        },
+        {
+          "name": "PUT /api/trips/:id/state (400 bad budget)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 400', () => pm.response.to.have.status(400));"
+          ]}}],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"state\":{\"name\":\"Bad\",\"budget\":-10,\"memberIds\":[\"m1\"],\"members\":[{\"id\":\"m1\",\"name\":\"A\",\"color\":\"#4c8dff\"}],\"items\":[]}}" },
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/state"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Itinerary & Clock",
+      "item": [
+        {
+          "name": "POST /api/trips/:id/items (Amber Fort)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "pm.collectionVariables.set('item1Id', pm.response.json().item.id);"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"placeId\":\"amber-fort\",\"priority\":\"must\",\"memberId\":\"{{member1Id}}\"}" },
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/items"
+          }
+        },
+        {
+          "name": "POST /api/trips/:id/items (Hawa Mahal)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "pm.collectionVariables.set('item2Id', pm.response.json().item.id);"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"placeId\":\"hawa-mahal\",\"priority\":\"nice\",\"memberId\":\"{{member1Id}}\"}" },
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/items"
+          }
+        },
+        {
+          "name": "POST /api/trips/:id/items (City Palace - to delete)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "pm.collectionVariables.set('item3Id', pm.response.json().item.id);"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"placeId\":\"city-palace\",\"priority\":\"nice\",\"memberId\":\"{{member2Id}}\"}" },
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/items"
+          }
+        },
+        {
+          "name": "DELETE /api/trips/:id/items/:itemId (City Palace)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "pm.test('2 items remain', () => pm.expect(pm.response.json().trip.items.length).to.eql(2));"
+          ]}}],
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/trips/{{tripId}}/items/{{item3Id}}" }
+        },
+        {
+          "name": "POST /api/trips/:id/clock (start)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "pm.test('Clock is 540 (09:00)', () => pm.expect(pm.response.json().clock).to.eql(540));"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"action\":\"start\"}" },
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/clock"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Disruptions & Re-plan",
+      "item": [
+        {
+          "name": "POST /disruptions/propose (delay 2h)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "const j = pm.response.json();",
+            "pm.test('Amber Fort moved', () => pm.expect(j.proposal.changes[0].action).to.eql('moved'));",
+            "pm.collectionVariables.set('disruptionJson', JSON.stringify(j.disruption));"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"type\":\"delay\",\"payload\":{\"itemId\":\"{{item1Id}}\",\"delta\":120},\"reportedBy\":\"{{member1Id}}\"}" },
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/disruptions/propose"
+          }
+        },
+        {
+          "name": "POST /disruptions/propose (weather)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"type\":\"weather\",\"payload\":{\"from\":600,\"to\":720},\"reportedBy\":\"{{member1Id}}\"}" },
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/disruptions/propose"
+          }
+        },
+        {
+          "name": "POST /disruptions/propose (closure)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"type\":\"closure\",\"payload\":{\"placeId\":\"hawa-mahal\"},\"reportedBy\":\"{{member1Id}}\"}" },
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/disruptions/propose"
+          }
+        },
+        {
+          "name": "POST /disruptions/apply (delay)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "pm.test('Disruption recorded', () => pm.expect(pm.response.json().trip.disruptions.length).to.eql(1));"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"disruption\":{{disruptionJson}},\"decisions\":{}}" },
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/disruptions/apply"
+          }
+        },
+        {
+          "name": "POST /clock (advance 600 min)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "pm.test('Clock advanced to 1140', () => pm.expect(pm.response.json().clock).to.eql(1140));"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"action\":\"advance\",\"minutes\":600}" },
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/clock"
+          }
+        },
+        {
+          "name": "DELETE /items/:itemId (409 completed R1 guard)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 409', () => pm.response.to.have.status(409));"
+          ]}}],
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/trips/{{tripId}}/items/{{item1Id}}" }
+        }
+      ]
+    },
+    {
+      "name": "5. Voting, Chat & Expenses",
+      "item": [
+        {
+          "name": "POST /votes (non-member 403)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 403', () => pm.response.to.have.status(403));"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"placeId\":\"jantar-mantar\",\"memberId\":\"stranger\"}" },
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/votes"
+          }
+        },
+        {
+          "name": "POST /votes (open vote 1)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "pm.collectionVariables.set('vote1Id', pm.response.json().vote.id);"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"placeId\":\"jantar-mantar\",\"memberId\":\"{{member1Id}}\"}" },
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/votes"
+          }
+        },
+        {
+          "name": "POST /votes/:voteId/cast (member 1 yes)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "pm.test('Still open', () => pm.expect(pm.response.json().vote.status).to.eql('open'));"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"memberId\":\"{{member1Id}}\",\"choice\":\"yes\"}" },
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/votes/{{vote1Id}}/cast"
+          }
+        },
+        {
+          "name": "POST /votes/:voteId/cast (member 2 yes -> auto-close)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "pm.test('Auto-closed as won', () => pm.expect(pm.response.json().vote.status).to.eql('won'));"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"memberId\":\"{{member2Id}}\",\"choice\":\"yes\"}" },
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/votes/{{vote1Id}}/cast"
+          }
+        },
+        {
+          "name": "POST /votes (open vote 2 for force-close)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "pm.collectionVariables.set('vote2Id', pm.response.json().vote.id);"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"placeId\":\"chokhi-dhani\",\"memberId\":\"{{member1Id}}\"}" },
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/votes"
+          }
+        },
+        {
+          "name": "POST /votes/:voteId/close (force close)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "pm.test('Closed', () => pm.expect(pm.response.json().vote.status).to.eql('lost'));"
+          ]}}],
+          "request": { "method": "POST", "url": "{{baseUrl}}/api/trips/{{tripId}}/votes/{{vote2Id}}/close" }
+        },
+        {
+          "name": "POST /messages",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "pm.test('Message saved', () => pm.expect(pm.response.json().message.text).to.eql('Hello from Postman!'));"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"memberId\":\"{{member1Id}}\",\"text\":\"Hello from Postman!\"}" },
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/messages"
+          }
+        },
+        {
+          "name": "POST /expenses (paise-accurate 100.51)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "const s = pm.response.json().expense.shares;",
+            "const sum = Object.values(s).reduce((a, b) => a + b, 0);",
+            "pm.test('Shares sum to 100.51', () => pm.expect(Math.abs(sum - 100.51) < 0.0001).to.eql(true));"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"paidBy\":\"{{member1Id}}\",\"amount\":100.51,\"category\":\"food\",\"note\":\"chai & kachori\"}" },
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/expenses"
+          }
+        },
+        {
+          "name": "GET /expenses/summary",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "const j = pm.response.json();",
+            "pm.test('Total is 100.51', () => pm.expect(j.total).to.eql(100.51));",
+            "pm.test('Settlements present', () => pm.expect(j.settlements.length).to.eql(1));"
+          ]}}],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/trips/{{tripId}}/expenses/summary" }
+        }
+      ]
+    },
+    {
+      "name": "6. Cleanup & Error Routes",
+      "item": [
+        {
+          "name": "GET /api/unknown (404)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 404', () => pm.response.to.have.status(404));"
+          ]}}],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/unknown" }
+        },
+        {
+          "name": "GET /server/data/app.db (404 security)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 404', () => pm.response.to.have.status(404));"
+          ]}}],
+          "request": { "method": "GET", "url": "{{baseUrl}}/server/data/app.db" }
+        },
+        {
+          "name": "DELETE /api/trips/:id (cleanup)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', () => pm.response.to.have.status(200));",
+            "pm.test('Deleted ok', () => pm.expect(pm.response.json().ok).to.eql(true));"
+          ]}}],
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/trips/{{tripId}}" }
+        },
+        {
+          "name": "GET /api/trips/:id (404 after delete)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 404', () => pm.response.to.have.status(404));"
+          ]}}],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/trips/{{tripId}}" }
+        }
+      ]
+    }
+  ]
+}

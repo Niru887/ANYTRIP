@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adaptive Itinerary — group trips that survive reality</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand" onclick="location.hash='#home'">
+    <span class="logo">🧭</span>
+    <span class="brand-name">Adaptive<b>Itinerary</b></span>
+  </div>
+  <div id="trip-chip" class="trip-chip hidden"></div>
+  <div id="clock-chip" class="clock-chip hidden"></div>
+  <div class="spacer"></div>
+  <div id="member-switcher" class="member-switcher"></div>
+</header>
+
+<nav id="tabs" class="tabs hidden"></nav>
+
+<main id="view" class="container"></main>
+
+<div id="toasts" class="toasts"></div>
+
+<!-- Data -->
+<script src="js/data/jaipur.js"></script>
+<script src="js/data/tamilnadu.js"></script>
+<script src="js/data/regions.js"></script>
+<!-- Core -->
+<script src="js/core/store.js"></script>
+<script src="js/core/api.js"></script>
+<!-- Engines -->
+<script src="js/engines/route.js"></script>
+<script src="js/engines/transport.js"></script>
+<script src="js/engines/itinerary.js"></script>
+<script src="js/engines/conflict.js"></script>
+<script src="js/engines/replan.js"></script>
+<!-- Services -->
+<script src="js/services/places.js"></script>
+<script src="js/services/chat.js"></script>
+<script src="js/services/voting.js"></script>
+<script src="js/services/expenses.js"></script>
+<!-- UI -->
+<script src="js/ui/map.js"></script>
+<script src="js/ui/screens.js"></script>
+<script src="js/ui/app.js"></script>
+</body>
+</html>

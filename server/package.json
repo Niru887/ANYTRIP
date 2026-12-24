@@ -1,0 +1,16 @@
+{
+  "name": "adaptive-itinerary-server",
+  "version": "1.0.0",
+  "description": "Express + SQLite backend for the Adaptive Itinerary trip planner — reuses the browser engine files via a Node bridge",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env index.js",
+    "dev": "node --env-file-if-exists=.env --watch index.js",
+    "check": "node --check index.js && node --check db.js && node --check engines.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}
