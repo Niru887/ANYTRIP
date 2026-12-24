@@ -15,7 +15,7 @@ const CITY = {
   currency: '₹',
   places: [
     {
-      id: 'amber-fort', name: 'Amber Fort', category: 'heritage', emoji: '🏰',
+      id: 'amber-fort', wiki: 'Amber Fort', name: 'Amber Fort', category: 'heritage', emoji: '🏰',
       grad: ['#b45309', '#f59e0b'], lat: 26.9855, lng: 75.8513,
       durationMin: 150, cost: 100, refundable: true, rating: 4.7,
       hours: { open: 480, close: 1050 },  // 08:00 – 17:30
@@ -39,7 +39,7 @@ const CITY = {
       ],
     },
     {
-      id: 'hawa-mahal', name: 'Hawa Mahal', category: 'heritage', emoji: '🌸',
+      id: 'hawa-mahal', wiki: 'Hawa Mahal', name: 'Hawa Mahal', category: 'heritage', emoji: '🌸',
       grad: ['#be185d', '#f472b6'], lat: 26.9239, lng: 75.8267,
       durationMin: 45, cost: 50, refundable: true, rating: 4.6,
       hours: { open: 540, close: 990 },  // 09:00 – 16:30
@@ -60,7 +60,7 @@ const CITY = {
       ],
     },
     {
-      id: 'city-palace', name: 'City Palace', category: 'heritage', emoji: '👑',
+      id: 'city-palace', wiki: 'City Palace, Jaipur', name: 'City Palace', category: 'heritage', emoji: '👑',
       grad: ['#7c2d12', '#ea580c'], lat: 26.9258, lng: 75.8236,
       durationMin: 90, cost: 200, refundable: true, rating: 4.5,
       hours: { open: 570, close: 1020 },  // 09:30 – 17:00
@@ -81,7 +81,7 @@ const CITY = {
       ],
     },
     {
-      id: 'jantar-mantar', name: 'Jantar Mantar', category: 'science', emoji: '🔭',
+      id: 'jantar-mantar', wiki: 'Jantar Mantar, Jaipur', name: 'Jantar Mantar', category: 'science', emoji: '🔭',
       grad: ['#065f46', '#10b981'], lat: 26.9247, lng: 75.8254,
       durationMin: 60, cost: 200, refundable: true, rating: 4.4,
       hours: { open: 540, close: 990 },  // 09:00 – 16:30
@@ -102,7 +102,7 @@ const CITY = {
       ],
     },
     {
-      id: 'nahargarh-fort', name: 'Nahargarh Fort', category: 'viewpoint', emoji: '🌄',
+      id: 'nahargarh-fort', wiki: 'Nahargarh Fort', name: 'Nahargarh Fort', category: 'viewpoint', emoji: '🌄',
       grad: ['#312e81', '#818cf8'], lat: 26.9374, lng: 75.8153,
       durationMin: 90, cost: 100, refundable: true, rating: 4.6,
       hours: { open: 600, close: 1050 },  // 10:00 – 17:30
@@ -123,7 +123,7 @@ const CITY = {
       ],
     },
     {
-      id: 'jal-mahal', name: 'Jal Mahal (Water Palace)', category: 'viewpoint', emoji: '🏛️',
+      id: 'jal-mahal', wiki: 'Jal Mahal', name: 'Jal Mahal (Water Palace)', category: 'viewpoint', emoji: '🏛️',
       grad: ['#0c4a6e', '#38bdf8'], lat: 26.9530, lng: 75.8462,
       durationMin: 30, cost: 0, refundable: false, rating: 4.4,
       hours: { open: 360, close: 1110 },  // sunrise – sunset
@@ -143,7 +143,7 @@ const CITY = {
       ],
     },
     {
-      id: 'albert-hall', name: 'Albert Hall Museum', category: 'museum', emoji: '🖼️',
+      id: 'albert-hall', wiki: 'Albert Hall Museum', name: 'Albert Hall Museum', category: 'museum', emoji: '🖼️',
       grad: ['#581c87', '#a855f7'], lat: 26.9125, lng: 75.8195,
       durationMin: 75, cost: 50, refundable: true, rating: 4.4,
       hours: { open: 540, close: 1020 },  // 09:00 – 17:00
@@ -164,7 +164,7 @@ const CITY = {
       ],
     },
     {
-      id: 'birla-mandir', name: 'Birla Mandir', category: 'temple', emoji: '🛕',
+      id: 'birla-mandir', wiki: 'Birla Mandir, Jaipur', name: 'Birla Mandir', category: 'temple', emoji: '🛕',
       grad: ['#9f1239', '#fb7185'], lat: 26.8946, lng: 75.8158,
       durationMin: 40, cost: 0, refundable: false, rating: 4.5,
       hours: { open: 360, close: 1200 },  // 06:00 – 20:00
@@ -184,7 +184,7 @@ const CITY = {
       ],
     },
     {
-      id: 'johari-bazaar', name: 'Johari Bazaar', category: 'market', emoji: '💎',
+      id: 'johari-bazaar', wiki: 'Johari Bazaar', name: 'Johari Bazaar', category: 'market', emoji: '💎',
       grad: ['#92400e', '#fbbf24'], lat: 26.9204, lng: 75.8266,
       durationMin: 90, cost: 0, refundable: false, rating: 4.3,
       hours: { open: 630, close: 1200 },  // 10:30 – 20:00
@@ -206,7 +206,7 @@ const CITY = {
       ],
     },
     {
-      id: 'bapu-bazaar', name: 'Bapu Bazaar', category: 'market', emoji: '🛍️',
+      id: 'bapu-bazaar', wiki: 'Bapu Bazaar, Jaipur', name: 'Bapu Bazaar', category: 'market', emoji: '🛍️',
       grad: ['#166534', '#4ade80'], lat: 26.9161, lng: 75.8071,
       durationMin: 60, cost: 0, refundable: false, rating: 4.2,
       hours: { open: 630, close: 1230 },  // 10:30 – 20:30
@@ -226,7 +226,7 @@ const CITY = {
       ],
     },
     {
-      id: 'chokhi-dhani', name: 'Chokhi Dhani', category: 'culture', emoji: '🎪',
+      id: 'chokhi-dhani', wiki: 'Chokhi Dhani', name: 'Chokhi Dhani', category: 'culture', emoji: '🎪',
       grad: ['#7f1d1d', '#f87171'], lat: 26.7622, lng: 75.7921,
       durationMin: 180, cost: 800, refundable: true, rating: 4.3,
       hours: { open: 1020, close: 1320 },  // 17:00 – 22:00
@@ -247,7 +247,7 @@ const CITY = {
       ],
     },
     {
-      id: 'patrika-gate', name: 'Patrika Gate', category: 'viewpoint', emoji: '🌺',
+      id: 'patrika-gate', wiki: 'Patrika Gate', name: 'Patrika Gate', category: 'viewpoint', emoji: '🌺',
       grad: ['#831843', '#f472b6'], lat: 26.8478, lng: 75.7873,
       durationMin: 30, cost: 0, refundable: false, rating: 4.5,
       hours: { open: 360, close: 1260 },  // 06:00 – 21:00

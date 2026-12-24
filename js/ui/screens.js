@@ -24,23 +24,6 @@ function esc(s) {
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 function stars(r) { return '★'.repeat(Math.round(r)) + '☆'.repeat(5 - Math.round(r)); }
-/* derive 4 gallery gradients from a place's base pair (offline "photos") */
-function galleryGrads(p) {
-  const shade = (hex, f) => {
-    const n = parseInt(hex.slice(1), 16);
-    let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
-    const t = f < 0 ? 0 : 255, k = Math.abs(f);
-    r = Math.round(r + (t - r) * k); g = Math.round(g + (t - g) * k); b = Math.round(b + (t - b) * k);
-    return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
-  };
-  const [a, b] = p.grad;
-  return [
-    [a, b],
-    [shade(a, -0.35), shade(b, 0.15)],
-    [shade(a, 0.3), shade(b, -0.25)],
-    [shade(a, 0.12), shade(b, 0.4)],
-  ];
-}
 /* animate chart bars after render */
 function animateBars() {
   requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -279,12 +262,13 @@ App.ui.renderExplorer = (view) => {
     const card = h(`
       <div class="place-card anim">
         <div class="place-hero" id="gal-${p.id}" style="background:linear-gradient(135deg,${p.grad[0]},${p.grad[1]})">
-          ${p.emoji}
+          <span class="hero-emoji">${p.emoji}</span>
           <span class="cat-float">${p.category}</span>
           <span class="rating-float">★ ${p.rating}</span>
-          <button class="gal-nav gal-prev" onclick="App.ui.galNav('${p.id}',-1)">‹</button>
-          <button class="gal-nav gal-next" onclick="App.ui.galNav('${p.id}',1)">›</button>
-          <div class="gal-dots">${galleryGrads(p).map((_, i) => `<span class="gal-dot ${i === 0 ? 'on' : ''}"></span>`).join('')}</div>
+          <span class="photo-count" id="pc-${p.id}"></span>
+          <button class="gal-nav gal-prev" style="display:none" onclick="App.ui.galNav('${p.id}',-1)">‹</button>
+          <button class="gal-nav gal-next" style="display:none" onclick="App.ui.galNav('${p.id}',1)">›</button>
+          <div class="gal-dots" id="dots-${p.id}"></div>
         </div>
         <div class="place-body">
           <div class="place-name">${p.name}</div>
@@ -309,7 +293,42 @@ App.ui.renderExplorer = (view) => {
     grid.appendChild(card);
   }
   view.appendChild(grid);
+  /* real cover photos — async per card; the gradient + emoji stays until they land */
+  for (const p of places) {
+    App.photos.for(p.id).then(urls => mountHeroPhotos(p.id, urls));
+  }
 };
+
+/* ── real-photo gallery mounting (explorer heroes) ── */
+App.ui._galUrls = App.ui._galUrls || {};
+App.ui._galIdx = App.ui._galIdx || {};
+function mountHeroPhotos(placeId, urls) {
+  if (!urls || !urls.length) return;    // offline / unknown page → gradient stays
+  App.ui._galUrls[placeId] = urls;
+  App.ui._galIdx[placeId] = 0;
+  const hero = document.getElementById('gal-' + placeId);
+  if (!hero) return;
+  const img = document.createElement('img');
+  img.className = 'hero-img';
+  img.loading = 'lazy';
+  img.alt = '';
+  img.onerror = () => img.remove();                       // broken image → gradient stays
+  img.onload = () => {
+    const emoji = hero.querySelector('.hero-emoji');
+    if (emoji) emoji.style.display = 'none';
+  };
+  img.src = urls[0];
+  hero.prepend(img);
+  const credit = document.createElement('span');
+  credit.className = 'photo-credit';
+  credit.textContent = '📷 Wikimedia Commons';
+  hero.appendChild(credit);
+  const dots = hero.querySelector('.gal-dots');
+  if (dots) dots.innerHTML = urls.map((_, i) => `<span class="gal-dot ${i === 0 ? 'on' : ''}"></span>`).join('');
+  hero.querySelectorAll('.gal-nav').forEach(b => { b.style.display = 'flex'; });
+  const pc = document.getElementById('pc-' + placeId);
+  if (pc) { pc.textContent = '📷 ' + urls.length; pc.style.display = 'inline-block'; }
+}
 function fillDetail(box, p, trip) {
   const near = App.places.nearby(p.id);
   box.innerHTML = `
@@ -323,15 +342,14 @@ function fillDetail(box, p, trip) {
     </div>`;
 }
 App.ui.galNav = (placeId, dir) => {
-  const p = App.placeById(placeId);
-  App.ui._gal[placeId] = ((App.ui._gal[placeId] || 0) + dir + 4) % 4;
-  const i = App.ui._gal[placeId];
-  const grads = galleryGrads(p);
+  const urls = App.ui._galUrls[placeId] || [];
+  if (urls.length < 2) return;
+  App.ui._galIdx[placeId] = ((App.ui._galIdx[placeId] || 0) + dir + urls.length) % urls.length;
+  const i = App.ui._galIdx[placeId];
   const hero = document.getElementById('gal-' + placeId);
-  if (hero) {
-    hero.style.background = `linear-gradient(135deg,${grads[i][0]},${grads[i][1]})`;
-    hero.querySelectorAll('.gal-dot').forEach((d, di) => d.classList.toggle('on', di === i));
-  }
+  const img = hero && hero.querySelector('.hero-img');
+  if (img) img.src = urls[i];
+  if (hero) hero.querySelectorAll('.gal-dot').forEach((d, di) => d.classList.toggle('on', di === i));
 };
 App.ui.setSort = (s) => { App.ui._sort = s; App.render(); };
 App.ui.toggleDetail = (id) => {

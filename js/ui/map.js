@@ -341,8 +341,8 @@ App.map = {
     box.innerHTML = `
       <div class="card map-sel-card" style="margin-bottom:12px">
         <div class="row" style="align-items:flex-start">
-          <div class="place-hero" style="width:96px;height:70px;border-radius:13px;font-size:32px;
-               background:linear-gradient(135deg,${p.grad[0]},${p.grad[1]})">${p.emoji}</div>
+          <div class="place-hero sel-hero" style="width:96px;height:70px;border-radius:13px;font-size:32px;overflow:hidden;
+               background:linear-gradient(135deg,${p.grad[0]},${p.grad[1]})"><span class="hero-emoji">${p.emoji}</span></div>
           <div style="flex:1">
             <div style="font-weight:800;font-size:16.5px">🎯 ${p.name}
               <span class="stars">★ ${p.rating}</span></div>
@@ -359,6 +359,23 @@ App.map = {
           </div>
         </div>
       </div>`;
+    // real cover photo (async, guarded against selection changes)
+    const selPlaceId = p.id;
+    App.photos.for(p.id).then(urls => {
+      if (!urls.length || App.state.ui.mapSel !== selPlaceId) return;
+      const hero = box.querySelector('.sel-hero');
+      if (!hero) return;
+      const img = document.createElement('img');
+      img.className = 'hero-img';
+      img.src = urls[0];
+      img.alt = '';
+      img.onerror = () => img.remove();
+      img.onload = () => {                       // remove the emoji only — never the img
+        const em = hero.querySelector('.hero-emoji');
+        if (em) em.remove();
+      };
+      hero.prepend(img);
+    });
   },
   clearSel() { App.state.ui.mapSel = null; App.state.ui.mapPin = null; App.render(); },
 

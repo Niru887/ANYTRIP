@@ -13,7 +13,7 @@ const TAMILNADU = {
   places: [
     /* ───────────── CHENNAI ───────────── */
     {
-      id: 'tn-marina-beach', name: 'Marina Beach', category: 'beach', emoji: '🏖️',
+      id: 'tn-marina-beach', wiki: 'Marina Beach', name: 'Marina Beach', category: 'beach', emoji: '🏖️',
       grad: ['#0c4a6e', '#38bdf8'], lat: 13.0500, lng: 80.2824,
       durationMin: 60, cost: 0, refundable: false, rating: 4.3,
       hours: { open: 300, close: 1230 },  // sunrise walks best 5:30–7:30
@@ -30,7 +30,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-kapaleeshwarar', name: 'Kapaleeshwarar Temple', category: 'temple', emoji: '🛕',
+      id: 'tn-kapaleeshwarar', wiki: 'Kapaleeshwarar Temple', name: 'Kapaleeshwarar Temple', category: 'temple', emoji: '🛕',
       grad: ['#9f1239', '#fb7185'], lat: 13.0335, lng: 80.2697,
       durationMin: 60, cost: 0, refundable: false, rating: 4.6,
       hours: { open: 360, close: 1230 },
@@ -47,7 +47,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-fort-st-george', name: 'Fort St. George & Museum', category: 'heritage', emoji: '🏯',
+      id: 'tn-fort-st-george', wiki: 'Fort St. George, Chennai', name: 'Fort St. George & Museum', category: 'heritage', emoji: '🏯',
       grad: ['#7c2d12', '#ea580c'], lat: 13.0796, lng: 80.2868,
       durationMin: 90, cost: 25, refundable: true, rating: 4.3,
       hours: { open: 570, close: 1020 },  // 9:30–17, closed Fri
@@ -64,7 +64,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-san-thome', name: 'San Thome Basilica', category: 'heritage', emoji: '⛪',
+      id: 'tn-san-thome', wiki: 'San Thome Basilica', name: 'San Thome Basilica', category: 'heritage', emoji: '⛪',
       grad: ['#3730a3', '#818cf8'], lat: 13.0004, lng: 80.2731,
       durationMin: 45, cost: 0, refundable: false, rating: 4.4,
       hours: { open: 360, close: 1200 },
@@ -81,7 +81,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-egmore-museum', name: 'Government Museum (Egmore)', category: 'museum', emoji: '🖼️',
+      id: 'tn-egmore-museum', wiki: 'Government Museum, Chennai', name: 'Government Museum (Egmore)', category: 'museum', emoji: '🖼️',
       grad: ['#581c87', '#a855f7'], lat: 13.0729, lng: 80.2610,
       durationMin: 90, cost: 30, refundable: true, rating: 4.2,
       hours: { open: 570, close: 1020 },  // 9:30–17, closed Fri
@@ -98,7 +98,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-guindy-park', name: 'Guindy National Park & Snake Park', category: 'nature', emoji: '🦌',
+      id: 'tn-guindy-park', wiki: 'Guindy National Park', name: 'Guindy National Park & Snake Park', category: 'nature', emoji: '🦌',
       grad: ['#166534', '#4ade80'], lat: 13.0067, lng: 80.2406,
       durationMin: 90, cost: 35, refundable: true, rating: 4.1,
       hours: { open: 540, close: 990 },
@@ -115,7 +115,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-dakshinachitra', name: 'DakshinaChitra Living Museum', category: 'culture', emoji: '🏠',
+      id: 'tn-dakshinachitra', wiki: 'DakshinaChitra', name: 'DakshinaChitra Living Museum', category: 'culture', emoji: '🏠',
       grad: ['#92400e', '#fbbf24'], lat: 12.8210, lng: 80.2440,
       durationMin: 120, cost: 150, refundable: true, rating: 4.5,
       hours: { open: 600, close: 1080 },  // 10–18, closed Tue
@@ -133,7 +133,7 @@ const TAMILNADU = {
     },
     /* ───────────── MAHABALIPURAM ───────────── */
     {
-      id: 'tn-shore-temple', name: 'Shore Temple (UNESCO)', category: 'heritage', emoji: '⛩️',
+      id: 'tn-shore-temple', wiki: 'Shore Temple', name: 'Shore Temple (UNESCO)', category: 'heritage', emoji: '⛩️',
       grad: ['#0e7490', '#22d3ee'], lat: 12.6195, lng: 80.1945,
       durationMin: 75, cost: 40, refundable: true, rating: 4.7,
       hours: { open: 360, close: 1080 },
@@ -150,7 +150,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-pancha-rathas', name: 'Pancha Rathas', category: 'heritage', emoji: '🗿',
+      id: 'tn-pancha-rathas', wiki: 'Pancha Rathas', name: 'Pancha Rathas', category: 'heritage', emoji: '🗿',
       grad: ['#78350f', '#d97706'], lat: 12.6177, lng: 80.1928,
       durationMin: 60, cost: 0, refundable: false, rating: 4.6,
       hours: { open: 360, close: 1080 },
@@ -167,7 +167,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-butterball', name: "Krishna's Butterball & Lighthouse", category: 'viewpoint', emoji: '🪨',
+      id: 'tn-butterball', wiki: 'Krishna\'s Butterball', name: "Krishna's Butterball & Lighthouse", category: 'viewpoint', emoji: '🪨',
       grad: ['#713f12', '#eab308'], lat: 12.6193, lng: 80.1937,
       durationMin: 45, cost: 10, refundable: false, rating: 4.4,
       hours: { open: 600, close: 1050 },
@@ -184,7 +184,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-crocodile-bank', name: 'Madras Crocodile Bank', category: 'nature', emoji: '🐊',
+      id: 'tn-crocodile-bank', wiki: 'Madras Crocodile Bank Trust', name: 'Madras Crocodile Bank', category: 'nature', emoji: '🐊',
       grad: ['#14532d', '#22c55e'], lat: 12.6050, lng: 80.1830,
       durationMin: 90, cost: 100, refundable: true, rating: 4.4,
       hours: { open: 540, close: 1080 },  // 9–18, closed Mon
@@ -202,7 +202,7 @@ const TAMILNADU = {
     },
     /* ───────────── KANCHIPURAM ───────────── */
     {
-      id: 'tn-kamakshi-amman', name: 'Kamakshi Amman Temple', category: 'temple', emoji: '🛕',
+      id: 'tn-kamakshi-amman', wiki: 'Kamakshi Amman Temple, Kanchipuram', name: 'Kamakshi Amman Temple', category: 'temple', emoji: '🛕',
       grad: ['#831843', '#f472b6'], lat: 12.8389, lng: 79.7000,
       durationMin: 60, cost: 0, refundable: false, rating: 4.6,
       hours: { open: 330, close: 1230 },
@@ -219,7 +219,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-ekambareswarar', name: 'Ekambareswarar Temple', category: 'temple', emoji: '🛕',
+      id: 'tn-ekambareswarar', wiki: 'Ekambareswarar Temple', name: 'Ekambareswarar Temple', category: 'temple', emoji: '🛕',
       grad: ['#166534', '#34d399'], lat: 12.8470, lng: 79.7160,
       durationMin: 75, cost: 0, refundable: false, rating: 4.7,
       hours: { open: 330, close: 1230 },
@@ -236,7 +236,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-kanchi-silk', name: 'Kanchipuram Silk Weavers', category: 'market', emoji: '🧵',
+      id: 'tn-kanchi-silk', wiki: 'Kanchipuram silk', name: 'Kanchipuram Silk Weavers', category: 'market', emoji: '🧵',
       grad: ['#7e22ce', '#c084fc'], lat: 12.8380, lng: 79.7030,
       durationMin: 90, cost: 0, refundable: false, rating: 4.5,
       hours: { open: 570, close: 1200 },
@@ -254,7 +254,7 @@ const TAMILNADU = {
     },
     /* ───────────── VELLORE ───────────── */
     {
-      id: 'tn-vellore-fort', name: 'Vellore Fort & Jalakandeswarar', category: 'heritage', emoji: '🏯',
+      id: 'tn-vellore-fort', wiki: 'Vellore Fort', name: 'Vellore Fort & Jalakandeswarar', category: 'heritage', emoji: '🏯',
       grad: ['#57534e', '#a8a29e'], lat: 12.9189, lng: 79.1330,
       durationMin: 90, cost: 0, refundable: false, rating: 4.4,
       hours: { open: 540, close: 1110 },
@@ -272,7 +272,7 @@ const TAMILNADU = {
     },
     /* ───────────── TRICHY ───────────── */
     {
-      id: 'tn-rockfort', name: 'Rockfort (Ucchi Pillayar)', category: 'temple', emoji: '⛰️',
+      id: 'tn-rockfort', wiki: 'Tiruchirappalli Rockfort', name: 'Rockfort (Ucchi Pillayar)', category: 'temple', emoji: '⛰️',
       grad: ['#7c2d12', '#f97316'], lat: 10.8298, lng: 78.7013,
       durationMin: 90, cost: 0, refundable: false, rating: 4.5,
       hours: { open: 360, close: 1230 },
@@ -289,7 +289,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-srirangam', name: 'Srirangam Ranganathaswamy', category: 'temple', emoji: '🛕',
+      id: 'tn-srirangam', wiki: 'Ranganathaswamy Temple, Srirangam', name: 'Srirangam Ranganathaswamy', category: 'temple', emoji: '🛕',
       grad: ['#b45309', '#fbbf24'], lat: 10.8624, lng: 78.6900,
       durationMin: 120, cost: 0, refundable: false, rating: 4.8,
       hours: { open: 300, close: 1230 },
@@ -306,7 +306,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-jambukeswarar', name: 'Jambukeswarar (Thiruvanaikaval)', category: 'temple', emoji: '🛕',
+      id: 'tn-jambukeswarar', wiki: 'Jambukeswarar Temple, Thiruvanaikaval', name: 'Jambukeswarar (Thiruvanaikaval)', category: 'temple', emoji: '🛕',
       grad: ['#065f46', '#10b981'], lat: 10.8529, lng: 78.7100,
       durationMin: 60, cost: 0, refundable: false, rating: 4.5,
       hours: { open: 330, close: 1230 },
@@ -323,7 +323,7 @@ const TAMILNADU = {
     },
     /* ───────────── THANJAVUR ───────────── */
     {
-      id: 'tn-brihadeeswarar', name: 'Brihadeeswarar Temple (UNESCO)', category: 'heritage', emoji: '🏰',
+      id: 'tn-brihadeeswarar', wiki: 'Brihadisvara Temple, Thanjavur', name: 'Brihadeeswarar Temple (UNESCO)', category: 'heritage', emoji: '🏰',
       grad: ['#b91c1c', '#f87171'], lat: 10.7878, lng: 79.1378,
       durationMin: 120, cost: 0, refundable: false, rating: 4.9,
       hours: { open: 360, close: 1230 },
@@ -340,7 +340,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-thanjavur-palace', name: 'Thanjavur Royal Palace & Saraswati Mahal', category: 'museum', emoji: '📜',
+      id: 'tn-thanjavur-palace', wiki: 'Thanjavur Maratha Palace', name: 'Thanjavur Royal Palace & Saraswati Mahal', category: 'museum', emoji: '📜',
       grad: ['#5b21b6', '#a78bfa'], lat: 10.7849, lng: 79.1318,
       durationMin: 90, cost: 50, refundable: true, rating: 4.2,
       hours: { open: 540, close: 1080 },
@@ -357,7 +357,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-gangaikonda', name: 'Gangaikonda Cholapuram (UNESCO)', category: 'heritage', emoji: '⛩️',
+      id: 'tn-gangaikonda', wiki: 'Gangaikonda Cholapuram', name: 'Gangaikonda Cholapuram (UNESCO)', category: 'heritage', emoji: '⛩️',
       grad: ['#a16207', '#facc15'], lat: 11.2030, lng: 79.3230,
       durationMin: 75, cost: 40, refundable: true, rating: 4.6,
       hours: { open: 390, close: 1110 },
@@ -374,7 +374,7 @@ const TAMILNADU = {
     },
     /* ───────────── CHIDAMBARAM / DARASURAM / PICHAVARAM ───────────── */
     {
-      id: 'tn-nataraja', name: 'Nataraja Temple, Chidambaram', category: 'temple', emoji: '🕺',
+      id: 'tn-nataraja', wiki: 'Nataraja Temple, Chidambaram', name: 'Nataraja Temple, Chidambaram', category: 'temple', emoji: '🕺',
       grad: ['#7e22ce', '#d8b4fe'], lat: 11.3996, lng: 79.6924,
       durationMin: 90, cost: 0, refundable: false, rating: 4.7,
       hours: { open: 300, close: 1230 },
@@ -391,7 +391,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-airavatesvara', name: 'Airavatesvara Temple, Darasuram (UNESCO)', category: 'heritage', emoji: '🎠',
+      id: 'tn-airavatesvara', wiki: 'Airavatesvara Temple', name: 'Airavatesvara Temple, Darasuram (UNESCO)', category: 'heritage', emoji: '🎠',
       grad: ['#6d28d9', '#c4b5fd'], lat: 10.9480, lng: 79.3520,
       durationMin: 60, cost: 40, refundable: true, rating: 4.7,
       hours: { open: 390, close: 1110 },
@@ -407,7 +407,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-pichavaram', name: 'Pichavaram Mangrove Boats', category: 'nature', emoji: '🛶',
+      id: 'tn-pichavaram', wiki: 'Pichavaram', name: 'Pichavaram Mangrove Boats', category: 'nature', emoji: '🛶',
       grad: ['#134e4a', '#2dd4bf'], lat: 11.4290, lng: 79.7670,
       durationMin: 120, cost: 250, refundable: true, rating: 4.5,
       hours: { open: 480, close: 1050 },
@@ -425,7 +425,7 @@ const TAMILNADU = {
     },
     /* ───────────── VELANKANNI ───────────── */
     {
-      id: 'tn-velankanni', name: 'Velankanni Basilica', category: 'heritage', emoji: '⛪',
+      id: 'tn-velankanni', wiki: 'Basilica of Our Lady of Good Health', name: 'Velankanni Basilica', category: 'heritage', emoji: '⛪',
       grad: ['#b91c1c', '#fca5a5'], lat: 10.6820, lng: 79.8500,
       durationMin: 75, cost: 0, refundable: false, rating: 4.5,
       hours: { open: 300, close: 1290 },
@@ -443,7 +443,7 @@ const TAMILNADU = {
     },
     /* ───────────── MADURAI ───────────── */
     {
-      id: 'tn-meenakshi', name: 'Meenakshi Amman Temple', category: 'temple', emoji: '🛕',
+      id: 'tn-meenakshi', wiki: 'Meenakshi Amman Temple', name: 'Meenakshi Amman Temple', category: 'temple', emoji: '🛕',
       grad: ['#be123c', '#fb7185'], lat: 9.9195, lng: 78.1193,
       durationMin: 150, cost: 0, refundable: false, rating: 4.9,
       hours: { open: 300, close: 1230 },
@@ -460,7 +460,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-thirumalai-mahal', name: 'Thirumalai Nayakkar Mahal', category: 'heritage', emoji: '🏛️',
+      id: 'tn-thirumalai-mahal', wiki: 'Thirumalai Nayakkar Palace', name: 'Thirumalai Nayakkar Mahal', category: 'heritage', emoji: '🏛️',
       grad: ['#9a3412', '#fdba74'], lat: 9.9177, lng: 78.1173,
       durationMin: 60, cost: 50, refundable: true, rating: 4.2,
       hours: { open: 540, close: 1200 },
@@ -477,7 +477,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-gandhi-museum', name: 'Gandhi Memorial Museum', category: 'museum', emoji: '🕊️',
+      id: 'tn-gandhi-museum', wiki: 'Gandhi Memorial Museum, Madurai', name: 'Gandhi Memorial Museum', category: 'museum', emoji: '🕊️',
       grad: ['#065f46', '#6ee7b7'], lat: 9.9250, lng: 78.1200,
       durationMin: 75, cost: 0, refundable: false, rating: 4.4,
       hours: { open: 600, close: 1080 },  // closed Fri
@@ -494,7 +494,7 @@ const TAMILNADU = {
     },
     /* ───────────── RAMESWARAM ───────────── */
     {
-      id: 'tn-ramanathaswamy', name: 'Ramanathaswamy Temple', category: 'temple', emoji: '🛕',
+      id: 'tn-ramanathaswamy', wiki: 'Ramanathaswamy Temple', name: 'Ramanathaswamy Temple', category: 'temple', emoji: '🛕',
       grad: ['#0e7490', '#67e8f9'], lat: 9.2883, lng: 79.3121,
       durationMin: 120, cost: 0, refundable: false, rating: 4.8,
       hours: { open: 300, close: 1230 },
@@ -511,7 +511,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-dhanushkodi', name: 'Dhanushkodi Ghost Town', category: 'viewpoint', emoji: '🌊',
+      id: 'tn-dhanushkodi', wiki: 'Dhanushkodi', name: 'Dhanushkodi Ghost Town', category: 'viewpoint', emoji: '🌊',
       grad: ['#334155', '#94a3b8'], lat: 9.1523, lng: 79.4380,
       durationMin: 180, cost: 0, refundable: false, rating: 4.7,
       hours: { open: 360, close: 1080 },
@@ -528,7 +528,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-pamban-bridge', name: 'Pamban Bridge View', category: 'viewpoint', emoji: '🌉',
+      id: 'tn-pamban-bridge', wiki: 'Pamban Bridge', name: 'Pamban Bridge View', category: 'viewpoint', emoji: '🌉',
       grad: ['#1e3a8a', '#60a5fa'], lat: 9.2790, lng: 79.2270,
       durationMin: 45, cost: 0, refundable: false, rating: 4.6,
       hours: { open: 360, close: 1140 },
@@ -546,7 +546,7 @@ const TAMILNADU = {
     },
     /* ───────────── KANYAKUMARI ───────────── */
     {
-      id: 'tn-vivekananda-rock', name: 'Vivekananda Rock Memorial', category: 'heritage', emoji: '🏝️',
+      id: 'tn-vivekananda-rock', wiki: 'Vivekananda Rock Memorial', name: 'Vivekananda Rock Memorial', category: 'heritage', emoji: '🏝️',
       grad: ['#c2410c', '#fb923c'], lat: 8.0784, lng: 77.5549,
       durationMin: 150, cost: 170, refundable: true, rating: 4.7,
       hours: { open: 480, close: 1020 },
@@ -563,7 +563,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-kanyakumari-sunset', name: 'Triveni Sangam Sunset Point', category: 'viewpoint', emoji: '🌅',
+      id: 'tn-kanyakumari-sunset', wiki: 'Kanyakumari', name: 'Triveni Sangam Sunset Point', category: 'viewpoint', emoji: '🌅',
       grad: ['#7c2d12', '#fdba74'], lat: 8.0780, lng: 77.5410,
       durationMin: 60, cost: 0, refundable: false, rating: 4.6,
       hours: { open: 300, close: 1110 },
@@ -581,7 +581,7 @@ const TAMILNADU = {
     },
     /* ───────────── COIMBATORE ───────────── */
     {
-      id: 'tn-adiyogi', name: 'Adiyogi & Isha Yoga Center', category: 'culture', emoji: '🕉️',
+      id: 'tn-adiyogi', wiki: 'Isha Yoga Center', name: 'Adiyogi & Isha Yoga Center', category: 'culture', emoji: '🕉️',
       grad: ['#831843', '#f9a8d4'], lat: 11.0295, lng: 76.9165,
       durationMin: 120, cost: 0, refundable: false, rating: 4.6,
       hours: { open: 360, close: 1200 },
@@ -598,7 +598,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-marudamalai', name: 'Marudamalai Temple', category: 'temple', emoji: '🛕',
+      id: 'tn-marudamalai', wiki: 'Marudamalai', name: 'Marudamalai Temple', category: 'temple', emoji: '🛕',
       grad: ['#78350f', '#fbbf24'], lat: 11.0360, lng: 76.8910,
       durationMin: 75, cost: 0, refundable: false, rating: 4.4,
       hours: { open: 330, close: 1230 },
@@ -615,7 +615,7 @@ const TAMILNADU = {
     },
     /* ───────────── OOTY ───────────── */
     {
-      id: 'tn-ooty-botanical', name: 'Ooty Botanical Gardens', category: 'nature', emoji: '🌺',
+      id: 'tn-ooty-botanical', wiki: 'Government Botanical Gardens, Udagamandalam', name: 'Ooty Botanical Gardens', category: 'nature', emoji: '🌺',
       grad: ['#166534', '#4ade80'], lat: 11.4137, lng: 76.6962,
       durationMin: 90, cost: 35, refundable: true, rating: 4.5,
       hours: { open: 450, close: 1050 },
@@ -632,7 +632,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-nilgiri-railway', name: 'Nilgiri Mountain Railway', category: 'culture', emoji: '🚂',
+      id: 'tn-nilgiri-railway', wiki: 'Nilgiri Mountain Railway', name: 'Nilgiri Mountain Railway', category: 'culture', emoji: '🚂',
       grad: ['#7f1d1d', '#f87171'], lat: 11.4118, lng: 76.6947,
       durationMin: 180, cost: 300, refundable: false, rating: 4.7,
       hours: { open: 450, close: 690 },  // 7:30–11:30 — fits the 3h ride experience
@@ -649,7 +649,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-doddabetta', name: 'Doddabetta Peak', category: 'viewpoint', emoji: '🌄',
+      id: 'tn-doddabetta', wiki: 'Doddabetta', name: 'Doddabetta Peak', category: 'viewpoint', emoji: '🌄',
       grad: ['#1e3a8a', '#93c5fd'], lat: 11.4106, lng: 76.7640,
       durationMin: 90, cost: 10, refundable: false, rating: 4.4,
       hours: { open: 480, close: 1020 },
@@ -666,7 +666,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-ooty-lake', name: 'Ooty Lake & Boat House', category: 'nature', emoji: '🚣',
+      id: 'tn-ooty-lake', wiki: 'Ooty Lake', name: 'Ooty Lake & Boat House', category: 'nature', emoji: '🚣',
       grad: ['#155e75', '#7dd3fc'], lat: 11.4096, lng: 76.6857,
       durationMin: 90, cost: 15, refundable: true, rating: 4.0,
       hours: { open: 540, close: 1110 },
@@ -684,7 +684,7 @@ const TAMILNADU = {
     },
     /* ───────────── KODAIKANAL ───────────── */
     {
-      id: 'tn-kodai-lake', name: 'Kodai Lake & Boat Club', category: 'nature', emoji: '🚣',
+      id: 'tn-kodai-lake', wiki: 'Kodaikanal Lake', name: 'Kodai Lake & Boat Club', category: 'nature', emoji: '🚣',
       grad: ['#075985', '#38bdf8'], lat: 10.2375, lng: 77.4884,
       durationMin: 120, cost: 10, refundable: true, rating: 4.4,
       hours: { open: 480, close: 1050 },
@@ -701,7 +701,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-coakers-walk', name: 'Coaker\'s Walk', category: 'viewpoint', emoji: '🌁',
+      id: 'tn-coakers-walk', wiki: 'Coaker\'s Walk', name: 'Coaker\'s Walk', category: 'viewpoint', emoji: '🌁',
       grad: ['#312e81', '#a5b4fc'], lat: 10.2333, lng: 77.4867,
       durationMin: 45, cost: 10, refundable: false, rating: 4.4,
       hours: { open: 480, close: 1110 },
@@ -717,7 +717,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-pillar-rocks', name: 'Pillar Rocks', category: 'viewpoint', emoji: '🏔️',
+      id: 'tn-pillar-rocks', wiki: 'Pillar Rocks, Kodaikanal', name: 'Pillar Rocks', category: 'viewpoint', emoji: '🏔️',
       grad: ['#334155', '#cbd5e1'], lat: 10.2230, lng: 77.4770,
       durationMin: 60, cost: 30, refundable: true, rating: 4.3,
       hours: { open: 480, close: 1050 },
@@ -733,7 +733,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-bryant-park', name: 'Bryant Park', category: 'nature', emoji: '🌷',
+      id: 'tn-bryant-park', wiki: 'Bryant Park (Kodaikanal)', name: 'Bryant Park', category: 'nature', emoji: '🌷',
       grad: ['#831843', '#fda4af'], lat: 10.2384, lng: 77.4892,
       durationMin: 60, cost: 30, refundable: true, rating: 4.2,
       hours: { open: 480, close: 1050 },
@@ -750,7 +750,7 @@ const TAMILNADU = {
     },
     /* ───────────── THE QUIET SOUTH ───────────── */
     {
-      id: 'tn-yercaud', name: 'Yercaud Loop & Emerald Lake', category: 'nature', emoji: '💎',
+      id: 'tn-yercaud', wiki: 'Yercaud', name: 'Yercaud Loop & Emerald Lake', category: 'nature', emoji: '💎',
       grad: ['#134e4a', '#5eead4'], lat: 11.7748, lng: 78.2094,
       durationMin: 240, cost: 0, refundable: false, rating: 4.4,
       hours: { open: 360, close: 1110 },
@@ -767,7 +767,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-valparai', name: 'Valparai Tea Estates', category: 'nature', emoji: '🍃',
+      id: 'tn-valparai', wiki: 'Valparai', name: 'Valparai Tea Estates', category: 'nature', emoji: '🍃',
       grad: ['#14532d', '#86efac'], lat: 10.3270, lng: 76.9570,
       durationMin: 240, cost: 0, refundable: false, rating: 4.5,
       hours: { open: 360, close: 1110 },
@@ -784,7 +784,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-courtallam', name: 'Courtallam Falls', category: 'nature', emoji: '💦',
+      id: 'tn-courtallam', wiki: 'Courtallam', name: 'Courtallam Falls', category: 'nature', emoji: '💦',
       grad: ['#0e7490', '#67e8f9'], lat: 8.9430, lng: 77.2800,
       durationMin: 150, cost: 0, refundable: false, rating: 4.3,
       hours: { open: 360, close: 1110 },
@@ -801,7 +801,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-hogenakkal', name: 'Hogenakkal Falls & Coracles', category: 'nature', emoji: '🛶',
+      id: 'tn-hogenakkal', wiki: 'Hogenakkal Falls', name: 'Hogenakkal Falls & Coracles', category: 'nature', emoji: '🛶',
       grad: ['#7c2d12', '#fdba74'], lat: 12.1170, lng: 77.7740,
       durationMin: 240, cost: 1500, refundable: true, rating: 4.4,
       hours: { open: 480, close: 1080 },
@@ -818,7 +818,7 @@ const TAMILNADU = {
       ],
     },
     {
-      id: 'tn-mudumalai', name: 'Mudumalai Safari', category: 'nature', emoji: '🐘',
+      id: 'tn-mudumalai', wiki: 'Mudumalai National Park', name: 'Mudumalai Safari', category: 'nature', emoji: '🐘',
       grad: ['#78350f', '#d97706'], lat: 11.5840, lng: 76.5460,
       durationMin: 180, cost: 300, refundable: true, rating: 4.3,
       hours: { open: 390, close: 600 },  // morning safaris best
